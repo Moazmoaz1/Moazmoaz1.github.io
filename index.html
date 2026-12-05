@@ -75,7 +75,7 @@ footer{padding:26px 36px;border-top:1px solid #eceef2;display:flex;justify-conte
   </section>
   <div class="grid">
       <article class="card">
-        <div class="thumb"><video src="video/restep.mp4" poster="poster/restep.jpg" autoplay muted loop playsinline preload="auto" aria-label="Re-Step store recording"></video></div>
+        <div class="thumb"><video class="clip" data-src="video/restep.mp4" poster="poster/restep.jpg" muted loop playsinline preload="none" aria-label="Re-Step store recording"></video></div>
         <div class="body">
           <div class="row"><span class="tag">Shopify</span><span class="tag ghost">Streetwear store</span></div>
           <h3>Re-Step</h3>
@@ -84,7 +84,7 @@ footer{padding:26px 36px;border-top:1px solid #eceef2;display:flex;justify-conte
       </article>
 
       <article class="card">
-        <div class="thumb"><video src="video/dearhome.mp4" poster="poster/dearhome.jpg" autoplay muted loop playsinline preload="auto" aria-label="Dear Home store recording"></video></div>
+        <div class="thumb"><video class="clip" data-src="video/dearhome.mp4" poster="poster/dearhome.jpg" muted loop playsinline preload="none" aria-label="Dear Home store recording"></video></div>
         <div class="body">
           <div class="row"><span class="tag">EasyOrders</span><span class="tag ghost">Home textiles store</span></div>
           <h3>Dear Home</h3>
@@ -93,7 +93,7 @@ footer{padding:26px 36px;border-top:1px solid #eceef2;display:flex;justify-conte
       </article>
 
       <article class="card">
-        <div class="thumb"><video src="video/joelle.mp4" poster="poster/joelle.jpg" autoplay muted loop playsinline preload="auto" aria-label="Joelle Cosmetics store recording"></video></div>
+        <div class="thumb"><video class="clip" data-src="video/joelle.mp4" poster="poster/joelle.jpg" muted loop playsinline preload="none" aria-label="Joelle Cosmetics store recording"></video></div>
         <div class="body">
           <div class="row"><span class="tag">Shopify</span><span class="tag ghost">Hair-care store</span></div>
           <h3>Joelle Cosmetics</h3>
@@ -102,7 +102,7 @@ footer{padding:26px 36px;border-top:1px solid #eceef2;display:flex;justify-conte
       </article>
 
       <article class="card">
-        <div class="thumb"><video src="video/wanas.mp4" poster="poster/wanas.jpg" autoplay muted loop playsinline preload="auto" aria-label="Wanas store recording"></video></div>
+        <div class="thumb"><video class="clip" data-src="video/wanas.mp4" poster="poster/wanas.jpg" muted loop playsinline preload="none" aria-label="Wanas store recording"></video></div>
         <div class="body">
           <div class="row"><span class="tag">Custom code</span><span class="tag ghost">Equestrian community</span></div>
           <h3>Wanas</h3>
@@ -116,5 +116,19 @@ footer{padding:26px 36px;border-top:1px solid #eceef2;display:flex;justify-conte
   </section>
 </div>
 <footer><span>Moaz Mohamed · Cairo, Egypt</span><span>Stores shown are past work</span></footer>
+
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video.clip'));
+  function play(v){ if(!v.getAttribute('src')){ v.setAttribute('src', v.dataset.src); } var p=v.play(); if(p&&p.catch){p.catch(function(){});} }
+  if(!('IntersectionObserver' in window)){ vids.forEach(play); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && e.intersectionRatio>0.35){ play(e.target); } else { e.target.pause(); }
+    });
+  },{rootMargin:'120px 0px', threshold:[0,0.35,0.75]});
+  vids.forEach(function(v){ io.observe(v); v.addEventListener('error', function(){ v.pause(); }); });
+})();
+</script>
 </body>
 </html>
